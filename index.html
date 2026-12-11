@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚朵生活优选 · 素材重复度复盘（12/04–12/10 vs 11/27–12/03）</title>
+<script src="https://unpkg.com/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: #f4f6fa;
+    color: #1f2430;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    font-size: 13px; line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+  header {
+    background: linear-gradient(135deg, #296BEF 0%, #575BD9 100%);
+    color: #fff; border-radius: 14px; padding: 22px 24px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(41,107,239,.22);
+  }
+  header h1 { margin: 0 0 8px; font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+  header .sub { margin: 0; font-size: 12.5px; opacity: .92; }
+  header .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  header .tag { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; }
+  .card { background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(24,39,75,.06); }
+  .card h2 { margin: 0 0 14px; font-size: 15.5px; font-weight: 700; color: #1f2430; display: flex; align-items: center; gap: 8px; }
+  .card h2::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: #296BEF; display: inline-block; }
+  .card h3 { margin: 18px 0 10px; font-size: 13.5px; font-weight: 700; color: #34405a; }
+  .insights { margin: 0; padding-left: 20px; }
+  .insights li { margin-bottom: 8px; }
+  .insights li:last-child { margin-bottom: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(24,39,75,.06); border-top: 3px solid #296BEF; }
+  .kpi-name { font-size: 11.5px; color: #6b7688; min-height: 32px; }
+  .kpi-val { font-size: 21px; font-weight: 700; color: #1f2430; margin: 4px 0 2px; letter-spacing: -.3px; }
+  .kpi-delta { font-size: 12px; font-weight: 600; }
+  .kpi-sub { font-size: 11px; color: #9aa4b5; margin-top: 2px; }
+  .good { color: #0e9f6e; }
+  .bad { color: #e0483c; }
+  .neu { color: #4a5468; }
+  .chart { width: 100%; height: 330px; }
+  .chart-sm { height: 300px; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 760px; }
+  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid #eef1f6; white-space: nowrap; }
+  th { background: #f7f9fc; color: #4a5468; font-weight: 600; font-size: 12px; border-bottom: 1px solid #e4e9f2; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: #fff; z-index: 1; }
+  th:first-child { background: #f7f9fc; }
+  tbody tr:hover td { background: #fbfcfe; }
+  tbody tr:hover td:first-child { background: #fbfcfe; }
+  .cell-main { font-weight: 600; color: #1f2430; }
+  .cell-sub { font-size: 11px; color: #9aa4b5; }
+  .note { margin: 12px 0 0; font-size: 11.5px; color: #8b95a6; line-height: 1.7; }
+  .warn-box { background: #fff8e8; border-left: 3px solid #FFAE19; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #7a5a10; margin-top: 12px; }
+  .legend-hint { font-size: 11.5px; color: #8b95a6; margin-bottom: 6px; }
+  .legend-hint i { display: inline-block; width: 16px; height: 0; border-top: 2px solid #296BEF; vertical-align: middle; margin: 0 4px 0 12px; }
+  .legend-hint i.dash { border-top-style: dashed; }
+  ul.plain { margin: 0; padding-left: 18px; font-size: 12px; color: #5b6478; }
+  ul.plain li { margin-bottom: 5px; }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .wrap { padding: 14px 10px 36px; }
+    header { padding: 18px 16px; }
+    header h1 { font-size: 17px; }
+    .card { padding: 14px 12px; }
+    .chart { height: 290px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>亚朵生活优选 · 素材重复度复盘</h1>
+    <p class="sub">本期 2026/12/04–12/10 对比 上期 2026/11/27–12/03（等长 7 天环比）｜ 指标：素材重复度 & 消耗</p>
+    <div class="tags">
+      <span class="tag">行业：日用百货</span>
+      <span class="tag">链路：直播 + 小店</span>
+      <span class="tag">TID 级别创意指纹</span>
+      <span class="tag">数据源：g:biz_main_multiple:log_time</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>核心结论</h2>
+    <ul class="insights">
+<li><b>消耗整体放量 +20.9%</b>，从 79.4万 增至 95.9万（+16.6万元），增量几乎全部来自直播链路（71.4万，+30.7%）；小店基本持平（24.5万，-0.9%）。</li>
+<li><b>素材重复度整体全面走高</b>：有消耗创意重复度 76.6%（+3.96pp）、新建创意重复度 79.6%（+3.84pp）、有曝光创意重复度 86.3%（+4.83pp）三项同向上升，放量过程中存量素材复用度提升。</li>
+<li><b>直播链路「新建有改善、存量在复用」</b>：有消耗创意重复度 77.0%（+2.98pp）、有曝光创意重复度 86.7%（+3.31pp）双升，但新建创意重复度 79.4%（-1.56pp）小幅回落，新投素材差异化略优于上期。</li>
+<li><b>小店链路新建素材同质化明显加剧</b>：新建创意重复度从 49.7% 升至 80.3%（+30.61pp，+61.6%），有消耗创意重复度 66.6%（+3.97pp）；同时在线客户4+m重复广告占比 2.43%（-3.66pp）明显下降。</li>
+<li><b>视频号层面</b>：亚朵星球深睡枕官方店消耗 44.6万（+53.4%），占直播消耗 62.4%（上期 53.2%），有消耗创意重复度 77.3%（+0.30pp）基本持平、有曝光 85.3%（-1.21pp）略降，扩量下素材结构较稳；亚朵星球官方店消耗 26.9万（+5.0%），有消耗创意重复度 76.7%（+6.92pp）、有曝光创意重复度 87.4%（+8.72pp）双升，同质化压力更大。</li>
+    </ul>
+  </section>
+
+  <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-name">消耗</div>
+        <div class="kpi-val">95.9万</div>
+        <div class="kpi-delta neu">▲ 20.9%</div>
+        <div class="kpi-sub">上期 79.4万</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">在线客户4+m重复广告占比</div>
+        <div class="kpi-val">2.73%</div>
+        <div class="kpi-delta good">▼ 0.44pp</div>
+        <div class="kpi-sub">上期 3.17%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">有消耗的创意重复度(TID)</div>
+        <div class="kpi-val">76.57%</div>
+        <div class="kpi-delta bad">▲ 3.96pp</div>
+        <div class="kpi-sub">上期 72.60%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">新建创意重复度(TID)</div>
+        <div class="kpi-val">79.59%</div>
+        <div class="kpi-delta bad">▲ 3.84pp</div>
+        <div class="kpi-sub">上期 75.75%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">有曝光的创意重复度(TID)</div>
+        <div class="kpi-val">86.34%</div>
+        <div class="kpi-delta bad">▲ 4.83pp</div>
+        <div class="kpi-sub">上期 81.51%</div>
+      </div>
+  </section>
+
+  <section class="card">
+    <h2>一、两个时间段整体对比</h2>
+    <p class="legend-hint">每格展示：本期值 ｜ 上期值 ｜ 变化量（pp / 万元）。重复度与占比指标上升记为红色（同质化加剧），下降记为绿色。</p>
+    <div class="tbl-scroll">
+      <table id="tblPeriod">
+        <thead>
+          <tr>
+            <th>链路</th>
+            <th>消耗</th>
+            <th>在线客户4+m重复广告占比</th>
+            <th>有消耗的创意重复度</th>
+            <th>新建创意重复度</th>
+            <th>有曝光的创意重复度</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">注：整体行为数仓按分子/分母重新计算的口径，<b>不等于</b>直播与小店的加权平均（如在线客户4+m重复广告占比整体 2.73%，而直播链路为负值）。</p>
+  </section>
+
+  <section class="card">
+    <h2>二、按天趋势（本期 vs 上期）</h2>
+    <p class="legend-hint">实线＝本期（12/04–12/10）<i></i>；虚线＝上期（11/27–12/03）<i class="dash"></i>。蓝＝直播，橙＝小店。</p>
+    <h3>1. 消耗（元）</h3>
+    <div class="chart" id="chartCost"></div>
+    <h3>2. 有消耗的创意重复度（TID，%）</h3>
+    <div class="chart" id="chartHasCost"></div>
+    <h3>3. 新建创意重复度（TID，%）</h3>
+    <div class="chart" id="chartNewCreate"></div>
+    <h3>4. 有曝光的创意重复度（TID，%）</h3>
+    <div class="chart" id="chartExposure"></div>
+    <h3>5. 在线客户4+m重复广告占比（%）</h3>
+    <div class="chart" id="chartOnline"></div>
+    <details style="margin-top:16px;">
+      <summary style="cursor:pointer;font-weight:600;color:#34405a;font-size:13px;padding:6px 0;">展开查看按天明细（本期 ｜ 上期）</summary>
+      <div class="tbl-scroll" style="margin-top:8px;">
+        <table id="tblDaily"></table>
+      </div>
+    </details>
+    <div class="warn-box">⚠️ 在线客户4+m重复广告占比在直播链路本期每日为负值（-1.2% ~ -3.0%），小店 12/10 亦为负值，为上表数仓原始值，建议与数仓口径同学确认该指标在链路/视频号拆解下的计算方式后再做业务判断。</div>
+  </section>
+
+  <section class="card">
+    <h2>三、直播链路下拆视频号</h2>
+    <div class="tbl-scroll">
+      <table id="tblVideo">
+        <thead>
+          <tr>
+            <th>视频号名称</th>
+            <th>消耗</th>
+            <th>消耗占直播</th>
+            <th>有消耗的创意重复度</th>
+            <th>有曝光的创意重复度</th>
+            <th>新建创意重复度</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3>1. 各视频号消耗按天（元）</h3>
+    <p class="legend-hint">实线＝本期<i></i>；虚线＝上期<i class="dash"></i>。蓝＝亚朵星球深睡枕官方店，绿＝亚朵星球官方店。</p>
+    <div class="chart chart-sm" id="chartVideoCost"></div>
+    <h3>2. 各视频号素材重复度期间对比（%）</h3>
+    <div class="chart chart-sm" id="chartVideoRatio"></div>
+    <div class="warn-box">⚠️ 视频号维度下「在线客户4+m重复广告占比」不产出（全部为空）；「新建创意重复度」本期在该维度全部为空、仅上期有值，因此视频号层面以有消耗 / 有曝光创意重复度为主进行对比。</div>
+  </section>
+
+  <section class="card">
+    <h2>四、口径与数据说明</h2>
+    <ul class="plain">
+      <li><b>时间范围</b>：本期 2026-12-04 ~ 2026-12-10，上期 2026-11-27 ~ 2026-12-03，等长 7 天环比。</li>
+      <li><b>筛选条件</b>：行业=日用百货（industry_for_business 包含）、商品消费链路=直播/小店（link_def_dep1）、客户简称=亚朵生活优选（short_advertiser_name）。</li>
+      <li><b>指标口径</b>：有消耗的创意重复度 = 有消耗视角下 1-（创意指纹数/展开创意 TID 数）；新建创意重复度 = 1-（新建展开创意指纹 ID 数/新建展开创意 TID 数）；有曝光的创意重复度 = 1-（创意指纹量/展开创意量）；均为 TID 级别。</li>
+      <li><b>聚合方式</b>：整体与分链路为期间内按数仓口径重新计算的加权结果；按天图为每日独立计算，两者不可直接相加。</li>
+      <li><b>缺失值</b>：小店「新建创意重复度」本期 12/08、12/10 无数据（上期同样有 2 天缺失），图表以断点显示，不补零。</li>
+      <li><b>配色语义</b>：重复度类指标上升＝素材同质化加剧（红），下降＝改善（绿）；消耗涨跌为中性展示。</li>
+    </ul>
+  </section>
+
+</div>
+<script>
+const DATA = {"period": [{"level": 0, "dim": null, "cost": 959387.1269, "cost_cmp": 793680.8433, "cost_chg": 165706.2836, "cost_rate": 20.8782, "online4m": 2.7308, "online4m_cmp": 3.1722, "online4m_chg": -0.4414, "online4m_rate": -13.9142, "has_cost": 76.5662, "has_cost_cmp": 72.6044, "has_cost_chg": 3.9618, "has_cost_rate": 5.4567, "new_create": 79.5921, "new_create_cmp": 75.748, "new_create_chg": 3.8441, "new_create_rate": 5.0749, "exposure": 86.3437, "exposure_cmp": 81.5138, "exposure_chg": 4.8299, "exposure_rate": 5.9252}, {"level": 1, "dim": "直播", "cost": 714288.1127, "cost_cmp": 546349.0462, "cost_chg": 167939.0665, "cost_rate": 30.7384, "online4m": -1.7241, "online4m_cmp": 0.0, "online4m_chg": -1.7241, "online4m_rate": null, "has_cost": 76.9898, "has_cost_cmp": 74.0065, "has_cost_chg": 2.9832, "has_cost_rate": 4.0311, "new_create": 79.421, "new_create_cmp": 80.9796, "new_create_chg": -1.5586, "new_create_rate": -1.9247, "exposure": 86.6595, "exposure_cmp": 83.3506, "exposure_chg": 3.3089, "exposure_rate": 3.9699}, {"level": 1, "dim": "小店", "cost": 245099.0142, "cost_cmp": 247331.7971, "cost_chg": -2232.7829, "cost_rate": -0.9027, "online4m": 2.4291, "online4m_cmp": 6.087, "online4m_chg": -3.6578, "online4m_rate": -60.0925, "has_cost": 66.6329, "has_cost_cmp": 62.6609, "has_cost_chg": 3.972, "has_cost_rate": 6.339, "new_create": 80.2733, "new_create_cmp": 49.6608, "new_create_chg": 30.6125, "new_create_rate": 61.6433, "exposure": 72.3124, "exposure_cmp": 69.1154, "exposure_chg": 3.1969, "exposure_rate": 4.6255}], "daily": [{"date": "12/04", "link": "直播", "cost": 66256.6312, "cost_cmp": 56000.3632, "online4m": -1.3514, "online4m_cmp": 0.0, "has_cost": 75.755, "has_cost_cmp": 72.902, "new_create": 75.2918, "new_create_cmp": 81.457, "exposure": 77.1385, "exposure_cmp": 73.8712}, {"date": "12/04", "link": "小店", "cost": 23154.9512, "cost_cmp": 29155.8361, "online4m": 5.7143, "online4m_cmp": 6.25, "has_cost": 64.6941, "has_cost_cmp": 60.0928, "new_create": 64.1026, "new_create_cmp": 30.1205, "exposure": 66.6967, "exposure_cmp": 62.623}, {"date": "12/05", "link": "直播", "cost": 57635.5812, "cost_cmp": 105988.9288, "online4m": 0.0, "online4m_cmp": 0.0, "has_cost": 76.4633, "has_cost_cmp": 75.5744, "new_create": 84.0192, "new_create_cmp": 87.919, "exposure": 77.8158, "exposure_cmp": 76.2362}, {"date": "12/05", "link": "小店", "cost": 31479.5605, "cost_cmp": 37813.4025, "online4m": 2.9412, "online4m_cmp": 6.0606, "has_cost": 63.7811, "has_cost_cmp": 61.93, "new_create": 38.4615, "new_create_cmp": 89.2655, "exposure": 64.8184, "exposure_cmp": 63.5533}, {"date": "12/06", "link": "直播", "cost": 94231.4229, "cost_cmp": 117845.7431, "online4m": -2.9851, "online4m_cmp": 0.0, "has_cost": 76.3035, "has_cost_cmp": 74.5455, "new_create": 61.5385, "new_create_cmp": 74.6269, "exposure": 76.9826, "exposure_cmp": 76.1546}, {"date": "12/06", "link": "小店", "cost": 39541.1638, "cost_cmp": 35484.8326, "online4m": 5.5556, "online4m_cmp": 6.0606, "has_cost": 68.8034, "has_cost_cmp": 63.1098, "new_create": 80.6295, "new_create_cmp": 34.9727, "exposure": 70.1205, "exposure_cmp": 65.0336}, {"date": "12/07", "link": "直播", "cost": 186625.839, "cost_cmp": 82190.0826, "online4m": -1.2658, "online4m_cmp": 0.0, "has_cost": 78.3515, "has_cost_cmp": 72.5025, "new_create": 76.2011, "new_create_cmp": 70.6767, "exposure": 79.5201, "exposure_cmp": 75.5194}, {"date": "12/07", "link": "小店", "cost": 38374.9375, "cost_cmp": 38817.6697, "online4m": 0.0, "online4m_cmp": 6.0606, "has_cost": 66.5502, "has_cost_cmp": 62.129, "new_create": 87.6791, "new_create_cmp": 41.9355, "exposure": 67.9012, "exposure_cmp": 64.09}, {"date": "12/08", "link": "直播", "cost": 118663.402, "cost_cmp": 49213.402, "online4m": -2.5974, "online4m_cmp": 0.0, "has_cost": 77.456, "has_cost_cmp": 73.1859, "new_create": 71.2195, "new_create_cmp": 75.7576, "exposure": 78.0291, "exposure_cmp": 74.666}, {"date": "12/08", "link": "小店", "cost": 44093.153, "cost_cmp": 42833.6012, "online4m": 2.7778, "online4m_cmp": 6.0606, "has_cost": 66.4401, "has_cost_cmp": 63.4748, "new_create": null, "new_create_cmp": 46.1538, "exposure": 67.8133, "exposure_cmp": 64.8289}, {"date": "12/09", "link": "直播", "cost": 104360.8879, "cost_cmp": 61090.3392, "online4m": -2.5974, "online4m_cmp": 0.0, "has_cost": 76.603, "has_cost_cmp": 74.9566, "new_create": 80.246, "new_create_cmp": 81.6708, "exposure": 78.2039, "exposure_cmp": 76.2903}, {"date": "12/09", "link": "小店", "cost": 40203.0355, "cost_cmp": 32398.1402, "online4m": 2.7778, "online4m_cmp": 6.0606, "has_cost": 65.8764, "has_cost_cmp": 64.1104, "new_create": 86.5471, "new_create_cmp": 43.4211, "exposure": 67.0597, "exposure_cmp": 66.0482}, {"date": "12/10", "link": "直播", "cost": 86514.3485, "cost_cmp": 74020.1871, "online4m": -1.2195, "online4m_cmp": 0.0, "has_cost": 79.2531, "has_cost_cmp": 73.5645, "new_create": 82.2314, "new_create_cmp": 63.3987, "exposure": 79.9946, "exposure_cmp": 74.3442}, {"date": "12/10", "link": "小店", "cost": 28252.2126, "cost_cmp": 30828.3148, "online4m": -2.8571, "online4m_cmp": 6.0606, "has_cost": 67.7419, "has_cost_cmp": 63.0482, "new_create": 78.6145, "new_create_cmp": null, "exposure": 68.559, "exposure_cmp": 65.3846}], "video": [{"level": 0, "dim": null, "cost": 714288.1127, "cost_cmp": 546349.0462, "cost_chg": 167939.0665, "cost_rate": 30.7384, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 76.9898, "has_cost_cmp": 74.0065, "has_cost_chg": 2.9832, "has_cost_rate": 4.0311, "new_create": null, "new_create_cmp": 78.4029, "new_create_chg": null, "new_create_rate": null, "exposure": 86.6595, "exposure_cmp": 83.3506, "exposure_chg": 3.3089, "exposure_rate": 3.9699}, {"level": 1, "dim": "亚朵星球深睡枕官方店", "cost": 445606.8125, "cost_cmp": 290497.5873, "cost_chg": 155109.2252, "cost_rate": 53.3943, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 77.3133, "has_cost_cmp": 77.0171, "has_cost_chg": 0.2962, "has_cost_rate": 0.3846, "new_create": null, "new_create_cmp": 78.5614, "new_create_chg": null, "new_create_rate": null, "exposure": 85.2505, "exposure_cmp": 86.4561, "exposure_chg": -1.2056, "exposure_rate": -1.3944}, {"level": 1, "dim": "亚朵星球官方店", "cost": 268681.3002, "cost_cmp": 255851.4589, "cost_chg": 12829.8414, "cost_rate": 5.0146, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 76.7176, "has_cost_cmp": 69.7996, "has_cost_chg": 6.918, "has_cost_rate": 9.9113, "new_create": null, "new_create_cmp": 78.3125, "new_create_chg": null, "new_create_rate": null, "exposure": 87.4189, "exposure_cmp": 78.7011, "exposure_chg": 8.7179, "exposure_rate": 11.0772}], "video_daily": [{"date": "12/04", "name": "亚朵星球官方店", "cost": 20206.4086, "cost_cmp": 36686.3932, "online4m": null, "online4m_cmp": null, "has_cost": 73.9741, "has_cost_cmp": 71.2204, "new_create": null, "new_create_cmp": 46.3415, "exposure": 76.3944, "exposure_cmp": 72.0969}, {"date": "12/05", "name": "亚朵星球官方店", "cost": 19285.7514, "cost_cmp": 62959.599, "online4m": null, "online4m_cmp": null, "has_cost": 73.8589, "has_cost_cmp": 74.8242, "new_create": null, "new_create_cmp": 86.8678, "exposure": 75.8126, "exposure_cmp": 75.9294}, {"date": "12/06", "name": "亚朵星球官方店", "cost": 29526.9591, "cost_cmp": 61124.5407, "online4m": null, "online4m_cmp": null, "has_cost": 75.0, "has_cost_cmp": 63.981, "new_create": null, "new_create_cmp": null, "exposure": 76.2512, "exposure_cmp": 65.7475}, {"date": "12/07", "name": "亚朵星球官方店", "cost": 55956.16, "cost_cmp": 35778.236, "online4m": null, "online4m_cmp": null, "has_cost": 78.7844, "has_cost_cmp": 68.6551, "new_create": null, "new_create_cmp": 65.4135, "exposure": 79.7024, "exposure_cmp": 70.385}, {"date": "12/08", "name": "亚朵星球官方店", "cost": 48492.5165, "cost_cmp": 17807.37, "online4m": null, "online4m_cmp": null, "has_cost": 77.2727, "has_cost_cmp": 67.0058, "new_create": null, "new_create_cmp": 42.1053, "exposure": 77.5936, "exposure_cmp": 68.8011}, {"date": "12/09", "name": "亚朵星球官方店", "cost": 51005.4544, "cost_cmp": 17321.07, "online4m": null, "online4m_cmp": null, "has_cost": 77.4804, "has_cost_cmp": 68.1239, "new_create": null, "new_create_cmp": 56.25, "exposure": 78.3147, "exposure_cmp": 68.8442}, {"date": "12/10", "name": "亚朵星球官方店", "cost": 44208.0502, "cost_cmp": 24174.25, "online4m": null, "online4m_cmp": null, "has_cost": 79.9464, "has_cost_cmp": 68.8088, "new_create": null, "new_create_cmp": 50.2674, "exposure": 80.6654, "exposure_cmp": 69.4323}, {"date": "12/04", "name": "亚朵星球深睡枕官方店", "cost": 46050.2226, "cost_cmp": 19313.9701, "online4m": null, "online4m_cmp": null, "has_cost": 76.7684, "has_cost_cmp": 75.0, "new_create": null, "new_create_cmp": 75.5725, "exposure": 77.3491, "exposure_cmp": 76.0303}, {"date": "12/05", "name": "亚朵星球深睡枕官方店", "cost": 38349.8298, "cost_cmp": 43029.3299, "online4m": null, "online4m_cmp": null, "has_cost": 78.1337, "has_cost_cmp": 76.0417, "new_create": null, "new_create_cmp": 90.7692, "exposure": 78.5804, "exposure_cmp": 76.8223}, {"date": "12/06", "name": "亚朵星球深睡枕官方店", "cost": 64704.4637, "cost_cmp": 56721.2024, "online4m": null, "online4m_cmp": null, "has_cost": 76.7229, "has_cost_cmp": 79.6742, "new_create": null, "new_create_cmp": 79.8507, "exposure": 77.1975, "exposure_cmp": 80.5402}, {"date": "12/07", "name": "亚朵星球深睡枕官方店", "cost": 130669.679, "cost_cmp": 46411.8466, "online4m": null, "online4m_cmp": null, "has_cost": 77.3801, "has_cost_cmp": 76.3109, "new_create": null, "new_create_cmp": null, "exposure": 78.4709, "exposure_cmp": 78.0309}, {"date": "12/08", "name": "亚朵星球深睡枕官方店", "cost": 70170.8855, "cost_cmp": 31406.0321, "online4m": null, "online4m_cmp": null, "has_cost": 77.6454, "has_cost_cmp": 76.9014, "new_create": null, "new_create_cmp": 72.6531, "exposure": 78.558, "exposure_cmp": 77.6327}, {"date": "12/09", "name": "亚朵星球深睡枕官方店", "cost": 53355.4335, "cost_cmp": 43769.2692, "online4m": null, "online4m_cmp": null, "has_cost": 76.1771, "has_cost_cmp": 78.088, "new_create": null, "new_create_cmp": 78.1491, "exposure": 77.7411, "exposure_cmp": 79.183}, {"date": "12/10", "name": "亚朵星球深睡枕官方店", "cost": 42306.2984, "cost_cmp": 49845.9371, "online4m": null, "online4m_cmp": null, "has_cost": 78.1022, "has_cost_cmp": 75.8123, "new_create": null, "new_create_cmp": 66.5428, "exposure": 79.5107, "exposure_cmp": 76.8412}]};
+const LINKS = ['直播', '小店'];
+const COLOR = { '直播': ['#296BEF', '#9DBDFF'], '小店': ['#FFAE19', '#FFD98F'] };
+const VCOLOR = { '亚朵星球深睡枕官方店': ['#296BEF', '#9DBDFF'], '亚朵星球官方店': ['#76C84D', '#B9E2A5'] };
+
+function fmt(v, n) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return Number(v).toLocaleString('zh-CN', { minimumFractionDigits: n, maximumFractionDigits: n });
+}
+function fmtWan(v) { return v === null ? '—' : (v / 10000).toFixed(1) + '万'; }
+
+const dates = Array.from(new Set(DATA.daily.map(d => d.date))).sort();
+function dailySeries(link, key, prev) {
+  const rows = DATA.daily.filter(d => d.link === link);
+  const map = {};
+  rows.forEach(r => { map[r.date] = prev ? r[key + '_cmp'] : r[key]; });
+  return dates.map(d => (map[d] === undefined ? null : map[d]));
+}
+
+function baseGrid() {
+  const w = window.innerWidth;
+  return { left: w < 600 ? 46 : 58, right: w < 600 ? 14 : 26, top: 48, bottom: 36 };
+}
+
+function lineChart(el, series, yName, isMoney) {
+  const chart = echarts.init(document.getElementById(el));
+  chart.setOption({
+    color: series.map(s => s.color),
+    tooltip: {
+      trigger: 'axis',
+      valueFormatter: v => v === null ? '—' : (isMoney ? fmt(v, 0) + ' 元' : fmt(v, 2) + '%')
+    },
+    legend: { top: 4, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11, color: '#5b6478' } },
+    grid: baseGrid(),
+    xAxis: {
+      type: 'category', data: dates, boundaryGap: false,
+      axisLine: { lineStyle: { color: '#dfe4ed' } },
+      axisLabel: { color: '#7b8598', fontSize: 11 }
+    },
+    yAxis: {
+      type: 'value', name: yName, nameTextStyle: { color: '#9aa4b5', fontSize: 11, padding: [0, 0, 4, 0] },
+      axisLabel: { color: '#7b8598', fontSize: 11, formatter: v => isMoney ? (v >= 10000 ? (v / 10000).toFixed(0) + '万' : v) : v },
+      splitLine: { lineStyle: { color: '#f0f3f8' } },
+      scale: !isMoney
+    },
+    series: series.map(s => ({
+      name: s.name, type: 'line', data: s.data,
+      smooth: true, symbol: 'circle', symbolSize: 5,
+      lineStyle: { width: s.dash ? 1.6 : 2.4, type: s.dash ? 'dashed' : 'solid' },
+      connectNulls: false,
+      emphasis: { focus: 'series' }
+    }))
+  });
+  return chart;
+}
+
+/* ---------- 期间对比表 ---------- */
+function ratioCell(cur, prev, chg, digits, goodWhenDown) {
+  if (cur === null && prev === null) return '<div class="cell-main">—</div>';
+  const curTxt = cur === null ? '无数据' : fmt(cur, digits) + '%';
+  const prevTxt = prev === null ? '无数据' : fmt(prev, digits) + '%';
+  let deltaTxt = '—';
+  if (cur !== null && chg !== null && chg !== undefined) {
+    const up = chg > 0;
+    const bad = goodWhenDown ? up : !up;
+    deltaTxt = `<span class="${bad ? 'bad' : 'good'}">${up ? '▲' : '▼'}${Math.abs(chg).toFixed(2)}pp</span>`;
+  }
+  return `<div class="cell-main">${curTxt}</div><div class="cell-sub">上期 ${prevTxt} ｜ ${deltaTxt}</div>`;
+}
+function costCell(cur, prev, rate) {
+  let deltaTxt = '—';
+  if (rate !== null && rate !== undefined) {
+    const up = rate > 0;
+    deltaTxt = `<span class="${up ? 'bad' : 'good'}">${up ? '▲' : '▼'}${Math.abs(rate).toFixed(1)}%</span>`;
+  }
+  return `<div class="cell-main">${fmtWan(cur)}</div><div class="cell-sub">上期 ${fmtWan(prev)} ｜ ${deltaTxt}</div>`;
+}
+
+const ROWS = [
+  { label: '整体', obj: DATA.period.find(r => r.level === 0) },
+  { label: '直播', obj: DATA.period.find(r => r.dim === '直播') },
+  { label: '小店', obj: DATA.period.find(r => r.dim === '小店') }
+];
+document.querySelector('#tblPeriod tbody').innerHTML = ROWS.map(row => {
+  const r = row.obj;
+  return `<tr>
+    <td><b>${row.label}</b></td>
+    <td>${costCell(r.cost, r.cost_cmp, r.cost_rate)}</td>
+    <td>${ratioCell(r.online4m, r.online4m_cmp, r.online4m_chg, 2, true)}</td>
+    <td>${ratioCell(r.has_cost, r.has_cost_cmp, r.has_cost_chg, 2, true)}</td>
+    <td>${ratioCell(r.new_create, r.new_create_cmp, r.new_create_chg, 2, true)}</td>
+    <td>${ratioCell(r.exposure, r.exposure_cmp, r.exposure_chg, 2, true)}</td>
+  </tr>`;
+}).join('');
+
+/* ---------- 视频号表 ---------- */
+const LIVE = DATA.period.find(r => r.dim === '直播');
+const VROWS = DATA.video.filter(r => r.level === 1)
+  .sort((a, b) => b.cost - a.cost)
+  .map(r => ({ label: r.dim, obj: r, isTotal: false }));
+VROWS.push({ label: '直播合计', obj: LIVE, isTotal: true });
+
+document.querySelector('#tblVideo tbody').innerHTML = VROWS.map(row => {
+  const r = row.obj;
+  const share = r.cost / LIVE.cost * 100;
+  const sharePrev = r.cost_cmp / LIVE.cost_cmp * 100;
+  const shareTxt = `<div class="cell-main">${share.toFixed(1)}%</div><div class="cell-sub">上期 ${sharePrev.toFixed(1)}%</div>`;
+  return `<tr>
+    <td><b>${row.label}</b></td>
+    <td>${costCell(r.cost, r.cost_cmp, r.cost_rate)}</td>
+    <td>${shareTxt}</td>
+    <td>${ratioCell(r.has_cost, r.has_cost_cmp, r.has_cost_chg, 2, true)}</td>
+    <td>${ratioCell(r.exposure, r.exposure_cmp, r.exposure_chg, 2, true)}</td>
+    <td>${ratioCell(r.new_create, r.new_create_cmp, r.new_create_chg, 2, true)}</td>
+  </tr>`;
+}).join('');
+
+/* ---------- 图表 ---------- */
+const charts = [];
+charts.push(lineChart('chartCost', [
+  { name: '直播·本期', data: dailySeries('直播', 'cost', false), color: COLOR['直播'][0] },
+  { name: '直播·上期', data: dailySeries('直播', 'cost', true), color: COLOR['直播'][1], dash: true },
+  { name: '小店·本期', data: dailySeries('小店', 'cost', false), color: COLOR['小店'][0] },
+  { name: '小店·上期', data: dailySeries('小店', 'cost', true), color: COLOR['小店'][1], dash: true }
+], '元', true));
+
+function ratioChart(el, key, yName) {
+  charts.push(lineChart(el, [
+    { name: '直播·本期', data: dailySeries('直播', key, false), color: COLOR['直播'][0] },
+    { name: '直播·上期', data: dailySeries('直播', key, true), color: COLOR['直播'][1], dash: true },
+    { name: '小店·本期', data: dailySeries('小店', key, false), color: COLOR['小店'][0] },
+    { name: '小店·上期', data: dailySeries('小店', key, true), color: COLOR['小店'][1], dash: true }
+  ], yName, false));
+}
+ratioChart('chartHasCost', 'has_cost', '%');
+ratioChart('chartNewCreate', 'new_create', '%');
+ratioChart('chartExposure', 'exposure', '%');
+ratioChart('chartOnline', 'online4m', '%');
+
+/* 视频号消耗按天 */
+const VNAMES = Array.from(new Set(DATA.video_daily.map(d => d.name))).sort();
+function vSeries(name, prev) {
+  const rows = DATA.video_daily.filter(d => d.name === name);
+  const map = {};
+  rows.forEach(r => { map[r.date] = prev ? r.cost_cmp : r.cost; });
+  return dates.map(d => (map[d] === undefined ? null : map[d]));
+}
+let vSeriesArr = [];
+VNAMES.forEach(n => {
+  vSeriesArr.push({ name: n + '·本期', data: vSeries(n, false), color: VCOLOR[n][0] });
+  vSeriesArr.push({ name: n + '·上期', data: vSeries(n, true), color: VCOLOR[n][1], dash: true });
+});
+charts.push(lineChart('chartVideoCost', vSeriesArr, '元', true));
+
+/* 视频号重复度分组柱状 */
+const vChart = echarts.init(document.getElementById('chartVideoRatio'));
+const vRows = DATA.video.filter(r => r.level === 1).sort((a, b) => b.cost - a.cost);
+vChart.setOption({
+  color: ['#296BEF', '#9DBDFF', '#76C84D', '#B9E2A5'],
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => v === null ? '—' : fmt(v, 2) + '%' },
+  legend: { top: 4, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#5b6478' } },
+  grid: Object.assign(baseGrid(), { top: 52 }),
+  xAxis: { type: 'category', data: vRows.map(r => r.dim), axisLabel: { color: '#7b8598', fontSize: 11, interval: 0 } },
+  yAxis: {
+    type: 'value', name: '%', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+    axisLabel: { color: '#7b8598', fontSize: 11 }, splitLine: { lineStyle: { color: '#f0f3f8' } },
+    min: function (v) { return Math.max(0, Math.floor(v.min - 3)); }
+  },
+  series: [
+    { name: '有消耗·本期', type: 'bar', data: vRows.map(r => r.has_cost), barGap: '10%', label: { show: true, position: 'top', fontSize: 10, color: '#296BEF', formatter: p => fmt(p.value, 1) } },
+    { name: '有消耗·上期', type: 'bar', data: vRows.map(r => r.has_cost_cmp), label: { show: true, position: 'top', fontSize: 10, color: '#7b8598', formatter: p => fmt(p.value, 1) } },
+    { name: '有曝光·本期', type: 'bar', data: vRows.map(r => r.exposure), label: { show: true, position: 'top', fontSize: 10, color: '#0e9f6e', formatter: p => fmt(p.value, 1) } },
+    { name: '有曝光·上期', type: 'bar', data: vRows.map(r => r.exposure_cmp), label: { show: true, position: 'top', fontSize: 10, color: '#7b8598', formatter: p => fmt(p.value, 1) } }
+  ]
+});
+charts.push(vChart);
+
+/* ---------- 按天明细表 ---------- */
+const tblDaily = document.getElementById('tblDaily');
+if (tblDaily) {
+  const KEYS = [
+    ['cost', '消耗(元)', 0, true],
+    ['has_cost', '有消耗重复度(%)', 2, false],
+    ['new_create', '新建重复度(%)', 2, false],
+    ['exposure', '有曝光重复度(%)', 2, false],
+    ['online4m', '在线4+m占比(%)', 2, false]
+  ];
+  let head = '<tr><th>日期</th><th>链路</th>' + KEYS.map(k => `<th>${k[1]}<br><span style="font-weight:400;color:#9aa4b5">本期 ｜ 上期</span></th>`).join('') + '</tr>';
+  let body = '';
+  LINKS.forEach(link => {
+    const rows = DATA.daily.filter(d => d.link === link).sort((a, b) => a.date.localeCompare(b.date));
+    rows.forEach(r => {
+      body += `<tr><td>${r.date}</td><td>${link}</td>` + KEYS.map(k => {
+        const cur = r[k[0]], prev = r[k[0] + '_cmp'];
+        const d = k[3] ? 0 : k[2];
+        const cTxt = cur === null ? '—' : fmt(cur, d);
+        const pTxt = prev === null ? '—' : fmt(prev, d);
+        return `<td><span class="cell-main">${cTxt}</span><span class="cell-sub"> ｜ ${pTxt}</span></td>`;
+      }).join('') + '</tr>';
+    });
+  });
+  tblDaily.innerHTML = '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+}
+
+window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+
+</script>
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>miapei</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body>
+</html>
