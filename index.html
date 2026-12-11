@@ -44,6 +44,12 @@
   .chart { width: 100%; height: 330px; }
   .chart-sm { height: 300px; }
   .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #tblMini { min-width: 0; }
+  #tblMini th, #tblMini td { padding: 8px 6px; font-size: 12px; }
+  .cat { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #eef3ff; color: #296BEF; font-size: 11px; }
+  .lbl { text-align: left !important; }
+  .verdict.pos { color: #0e9f6e; }
+  .verdict.neg { color: #e0483c; }
   table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 760px; }
   th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid #eef1f6; white-space: nowrap; }
   th { background: #f7f9fc; color: #4a5468; font-weight: 600; font-size: 12px; border-bottom: 1px solid #e4e9f2; }
@@ -197,7 +203,169 @@
   </section>
 
   <section class="card">
-    <h2>四、口径与数据说明</h2>
+    <h2>四、增长因子拆解（消耗为什么涨）</h2>
+    <p class="note" style="margin:0 0 12px;">视角：以贡献了全部增量的直播链路为主（直播消耗 +16.8 万，占总增量 101%）；因子按「基建 → 量 → 价 → 效率 → 转化」分层验证。</p>
+    <ul class="insights">
+<li><b>不是出价驱动</b>：直播目标出价 228.4 元（上期 254.2 元，-10.1%），成交 CPM 104.0（-1.4%）、CPC 8.63 元（-7.6%）同步下行；整体 CPM 100.6（+13.7%）的上行由小店「量缩价升」结构性拉高，并非涨价抢量。</li>
+<li><b>不是转化率驱动</b>：直播下单率 2.90%（上期 3.18%，-8.8%），下单 ROI 2.33（上期 2.53，-8.1%），转化端是拖累项而非增长来源。</li>
+<li><b>是「基建铺量 + 一键起量」</b>：直播新建展开创意 6,701 个（+82.3%）、有消耗创意 19,592 个（+63.5%）；一键起量消耗 123,209 元 vs 上期 17,695 元，增量 105,515 元，相当于直播消耗增量的 63%。</li>
+<li><b>量涨价跌、效率小幅改善</b>：直播曝光 +32.7% 贡献消耗增量 178,440 元（约 106%），CPM 贡献 -10,501 元（-6%）；CTR 1.205%（+6.6%）小幅提升，单创意消耗 36.5 元 vs 41.5 元（-12.1%），典型「铺创意摊薄单价」。</li>
+    </ul>
+
+    <h3>1. 直播消耗增量瀑布（元）</h3>
+    <p class="legend-hint">把 +30.7% 的消耗增长拆成「曝光量」与「成交 CPM」两项贡献，两项之和即消耗增量。</p>
+    <div class="chart chart-sm" id="chartWaterfall"></div>
+
+    <h3>2. 增长因子一览（直播链路）</h3>
+    <div class="tbl-scroll">
+      <table id="tblFactor">
+        <thead>
+          <tr>
+            <th>类别</th>
+            <th>因子</th>
+            <th>上期</th>
+            <th>本期</th>
+            <th>变化</th>
+            <th>对增长的作用</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><span class="cat">量</span></td>
+          <td class="lbl">曝光次数</td>
+          <td>5,176,851</td>
+          <td><b>6,867,634</b></td>
+          <td><span class="pos">▲ 32.7%</span></td>
+          <td class="verdict pos">正向 · 核心</td>
+        </tr>
+        <tr>
+          <td><span class="cat">量</span></td>
+          <td class="lbl">点击次数</td>
+          <td>58,481</td>
+          <td><b>82,730</b></td>
+          <td><span class="pos">▲ 41.5%</span></td>
+          <td class="verdict pos">正向 · 核心</td>
+        </tr>
+        <tr>
+          <td><span class="cat">基建</span></td>
+          <td class="lbl">新建展开创意数</td>
+          <td>3,675</td>
+          <td><b>6,701</b></td>
+          <td><span class="pos">▲ 82.3%</span></td>
+          <td class="verdict pos">正向 · 核心</td>
+        </tr>
+        <tr>
+          <td><span class="cat">基建</span></td>
+          <td class="lbl">有消耗展开创意数</td>
+          <td>11,986</td>
+          <td><b>19,592</b></td>
+          <td><span class="pos">▲ 63.5%</span></td>
+          <td class="verdict pos">正向 · 核心</td>
+        </tr>
+        <tr>
+          <td><span class="cat">基建</span></td>
+          <td class="lbl">在线广告数</td>
+          <td>988</td>
+          <td><b>1,241</b></td>
+          <td><span class="pos">▲ 25.6%</span></td>
+          <td class="verdict pos">正向 · 辅助</td>
+        </tr>
+        <tr>
+          <td><span class="cat">工具</span></td>
+          <td class="lbl">一键起量消耗(元)</td>
+          <td>17,695</td>
+          <td><b>123,209</b></td>
+          <td><span class="pos">▲ 596.3%</span></td>
+          <td class="verdict pos">正向 · 核心</td>
+        </tr>
+        <tr>
+          <td><span class="cat">效率</span></td>
+          <td class="lbl">CTR</td>
+          <td>1.13%</td>
+          <td><b>1.20%</b></td>
+          <td><span class="pos">▲ 6.6%</span></td>
+          <td class="verdict pos">正向 · 辅助</td>
+        </tr>
+        <tr>
+          <td><span class="cat">价格</span></td>
+          <td class="lbl">目标出价(元)</td>
+          <td>254.23</td>
+          <td><b>228.43</b></td>
+          <td><span class="neg">▼ 10.1%</span></td>
+          <td class="verdict neg">负向 · 非驱动</td>
+        </tr>
+        <tr>
+          <td><span class="cat">价格</span></td>
+          <td class="lbl">成交CPM(元)</td>
+          <td>105.54</td>
+          <td><b>104.01</b></td>
+          <td><span class="neg">▼ 1.4%</span></td>
+          <td class="verdict neg">负向 · 非驱动</td>
+        </tr>
+        <tr>
+          <td><span class="cat">价格</span></td>
+          <td class="lbl">CPC(元)</td>
+          <td>9.34</td>
+          <td><b>8.63</b></td>
+          <td><span class="neg">▼ 7.6%</span></td>
+          <td class="verdict neg">负向 · 非驱动</td>
+        </tr>
+        <tr>
+          <td><span class="cat">转化</span></td>
+          <td class="lbl">下单率</td>
+          <td>3.18%</td>
+          <td><b>2.90%</b></td>
+          <td><span class="neg">▼ 8.8%</span></td>
+          <td class="verdict neg">负向 · 拖累</td>
+        </tr>
+        <tr>
+          <td><span class="cat">转化</span></td>
+          <td class="lbl">下单ROI</td>
+          <td>2.53</td>
+          <td><b>2.33</b></td>
+          <td><span class="neg">▼ 8.1%</span></td>
+          <td class="verdict neg">负向 · 拖累</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. 基建扩容（直播，上期 = 100 指数）</h3>
+    <div class="chart chart-sm" id="chartInfra"></div>
+
+    <h3>4. 一键起量消耗（元）</h3>
+    <p class="legend-hint">开启一键起量的广告消耗：直播从 1.77 万增至 12.32 万，增量约等于直播消耗增量的 63%。</p>
+    <div class="chart chart-sm" id="chartAcq"></div>
+
+    <h3>5. 效果与价格因子环比（直播，%）</h3>
+    <p class="legend-hint">正值为对消耗增长的正向拉动，负值为拖累：出价、CPC、CPM、转化率均为负，说明增长不来自这些因子。</p>
+    <div class="chart chart-sm" id="chartEffect"></div>
+
+    <h3>6. 整体与小店关键因子（本期 ｜ 上期 ｜ 变化）</h3>
+    <div class="tbl-scroll">
+      <table id="tblMini">
+        <thead>
+          <tr>
+            <th>口径</th>
+            <th>消耗</th>
+            <th>曝光</th>
+            <th>CPM</th>
+            <th>CPC</th>
+            <th>一键起量消耗</th>
+            <th>下单率</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr><td><b>整体</b></td><td><b>959,387</b><span class='cell-sub'> ｜ 793,681 ｜ <span class='pos'>▲20.9%</span></span></td><td><b>9,540,203</b><span class='cell-sub'> ｜ 8,970,041 ｜ <span class='pos'>▲6.4%</span></span></td><td><b>100.56</b><span class='cell-sub'> ｜ 88.48 ｜ <span class='pos'>▲13.7%</span></span></td><td><b>7.82</b><span class='cell-sub'> ｜ 7.04 ｜ <span class='pos'>▲11.1%</span></span></td><td><b>140,688</b><span class='cell-sub'> ｜ 17,695 ｜ <span class='pos'>▲695.1%</span></span></td><td><b>2.81%</b><span class='cell-sub'> ｜ 2.49% ｜ <span class='pos'>▲12.7%</span></span></td></tr>
+        <tr><td><b>小店</b></td><td><b>245,099</b><span class='cell-sub'> ｜ 247,332 ｜ <span class='neg'>▼0.9%</span></span></td><td><b>2,672,569</b><span class='cell-sub'> ｜ 3,793,190 ｜ <span class='neg'>▼29.5%</span></span></td><td><b>91.71</b><span class='cell-sub'> ｜ 65.20 ｜ <span class='pos'>▲40.6%</span></span></td><td><b>6.14</b><span class='cell-sub'> ｜ 4.55 ｜ <span class='pos'>▲34.8%</span></span></td><td><b>17,478</b><span class='cell-sub'> ｜ 0 ｜ <span class='neu'>新增</span></span></td><td><b>2.62%</b><span class='cell-sub'> ｜ 1.75% ｜ <span class='pos'>▲49.4%</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn-box">⚠️ 口径提示：基建类指标（在线广告数/创意数等）仅覆盖有广告与创意状态记录的消耗（直播上期 49.7 万，低于主口径 54.6 万），比率方向可靠但不宜与主口径消耗直接相除；「一键起量消耗」为当天开启过一键起量的广告总消耗（含起量期外），属偏宽口径。</div>
+  </section>
+
+  <section class="card">
+    <h2>五、口径与数据说明</h2>
     <ul class="plain">
       <li><b>时间范围</b>：本期 2026-12-04 ~ 2026-12-10，上期 2026-11-27 ~ 2026-12-03，等长 7 天环比。</li>
       <li><b>筛选条件</b>：行业=日用百货（industry_for_business 包含）、商品消费链路=直播/小店（link_def_dep1）、客户简称=亚朵生活优选（short_advertiser_name）。</li>
@@ -205,12 +373,15 @@
       <li><b>聚合方式</b>：整体与分链路为期间内按数仓口径重新计算的加权结果；按天图为每日独立计算，两者不可直接相加。</li>
       <li><b>缺失值</b>：小店「新建创意重复度」本期 12/08、12/10 无数据（上期同样有 2 天缺失），图表以断点显示，不补零。</li>
       <li><b>配色语义</b>：重复度类指标上升＝素材同质化加剧（红），下降＝改善（绿）；消耗涨跌为中性展示。</li>
+      <li><b>增长因子拆解方法</b>：乘法拆解「消耗 = 曝光 × CPM ÷ 1000」与「消耗 = 点击 × CPC」，单因子贡献 = 该因子变化量 × 另一因子上期值，两项贡献之和等于消耗增量（直播：+178,440 −10,501 = +167,939 元）。基建指数以各指标上期值为 100。</li>
+      <li><b>转化与出价口径</b>：下单率 = 下单次数/点击次数；下单 ROI = 下单金额/消耗；目标出价为非 ROI 广告的目标出价（已叠加分人群/城市/版位/RTA 等出价策略）。</li>
     </ul>
   </section>
 
 </div>
 <script>
 const DATA = {"period": [{"level": 0, "dim": null, "cost": 959387.1269, "cost_cmp": 793680.8433, "cost_chg": 165706.2836, "cost_rate": 20.8782, "online4m": 2.7308, "online4m_cmp": 3.1722, "online4m_chg": -0.4414, "online4m_rate": -13.9142, "has_cost": 76.5662, "has_cost_cmp": 72.6044, "has_cost_chg": 3.9618, "has_cost_rate": 5.4567, "new_create": 79.5921, "new_create_cmp": 75.748, "new_create_chg": 3.8441, "new_create_rate": 5.0749, "exposure": 86.3437, "exposure_cmp": 81.5138, "exposure_chg": 4.8299, "exposure_rate": 5.9252}, {"level": 1, "dim": "直播", "cost": 714288.1127, "cost_cmp": 546349.0462, "cost_chg": 167939.0665, "cost_rate": 30.7384, "online4m": -1.7241, "online4m_cmp": 0.0, "online4m_chg": -1.7241, "online4m_rate": null, "has_cost": 76.9898, "has_cost_cmp": 74.0065, "has_cost_chg": 2.9832, "has_cost_rate": 4.0311, "new_create": 79.421, "new_create_cmp": 80.9796, "new_create_chg": -1.5586, "new_create_rate": -1.9247, "exposure": 86.6595, "exposure_cmp": 83.3506, "exposure_chg": 3.3089, "exposure_rate": 3.9699}, {"level": 1, "dim": "小店", "cost": 245099.0142, "cost_cmp": 247331.7971, "cost_chg": -2232.7829, "cost_rate": -0.9027, "online4m": 2.4291, "online4m_cmp": 6.087, "online4m_chg": -3.6578, "online4m_rate": -60.0925, "has_cost": 66.6329, "has_cost_cmp": 62.6609, "has_cost_chg": 3.972, "has_cost_rate": 6.339, "new_create": 80.2733, "new_create_cmp": 49.6608, "new_create_chg": 30.6125, "new_create_rate": 61.6433, "exposure": 72.3124, "exposure_cmp": 69.1154, "exposure_chg": 3.1969, "exposure_rate": 4.6255}], "daily": [{"date": "12/04", "link": "直播", "cost": 66256.6312, "cost_cmp": 56000.3632, "online4m": -1.3514, "online4m_cmp": 0.0, "has_cost": 75.755, "has_cost_cmp": 72.902, "new_create": 75.2918, "new_create_cmp": 81.457, "exposure": 77.1385, "exposure_cmp": 73.8712}, {"date": "12/04", "link": "小店", "cost": 23154.9512, "cost_cmp": 29155.8361, "online4m": 5.7143, "online4m_cmp": 6.25, "has_cost": 64.6941, "has_cost_cmp": 60.0928, "new_create": 64.1026, "new_create_cmp": 30.1205, "exposure": 66.6967, "exposure_cmp": 62.623}, {"date": "12/05", "link": "直播", "cost": 57635.5812, "cost_cmp": 105988.9288, "online4m": 0.0, "online4m_cmp": 0.0, "has_cost": 76.4633, "has_cost_cmp": 75.5744, "new_create": 84.0192, "new_create_cmp": 87.919, "exposure": 77.8158, "exposure_cmp": 76.2362}, {"date": "12/05", "link": "小店", "cost": 31479.5605, "cost_cmp": 37813.4025, "online4m": 2.9412, "online4m_cmp": 6.0606, "has_cost": 63.7811, "has_cost_cmp": 61.93, "new_create": 38.4615, "new_create_cmp": 89.2655, "exposure": 64.8184, "exposure_cmp": 63.5533}, {"date": "12/06", "link": "直播", "cost": 94231.4229, "cost_cmp": 117845.7431, "online4m": -2.9851, "online4m_cmp": 0.0, "has_cost": 76.3035, "has_cost_cmp": 74.5455, "new_create": 61.5385, "new_create_cmp": 74.6269, "exposure": 76.9826, "exposure_cmp": 76.1546}, {"date": "12/06", "link": "小店", "cost": 39541.1638, "cost_cmp": 35484.8326, "online4m": 5.5556, "online4m_cmp": 6.0606, "has_cost": 68.8034, "has_cost_cmp": 63.1098, "new_create": 80.6295, "new_create_cmp": 34.9727, "exposure": 70.1205, "exposure_cmp": 65.0336}, {"date": "12/07", "link": "直播", "cost": 186625.839, "cost_cmp": 82190.0826, "online4m": -1.2658, "online4m_cmp": 0.0, "has_cost": 78.3515, "has_cost_cmp": 72.5025, "new_create": 76.2011, "new_create_cmp": 70.6767, "exposure": 79.5201, "exposure_cmp": 75.5194}, {"date": "12/07", "link": "小店", "cost": 38374.9375, "cost_cmp": 38817.6697, "online4m": 0.0, "online4m_cmp": 6.0606, "has_cost": 66.5502, "has_cost_cmp": 62.129, "new_create": 87.6791, "new_create_cmp": 41.9355, "exposure": 67.9012, "exposure_cmp": 64.09}, {"date": "12/08", "link": "直播", "cost": 118663.402, "cost_cmp": 49213.402, "online4m": -2.5974, "online4m_cmp": 0.0, "has_cost": 77.456, "has_cost_cmp": 73.1859, "new_create": 71.2195, "new_create_cmp": 75.7576, "exposure": 78.0291, "exposure_cmp": 74.666}, {"date": "12/08", "link": "小店", "cost": 44093.153, "cost_cmp": 42833.6012, "online4m": 2.7778, "online4m_cmp": 6.0606, "has_cost": 66.4401, "has_cost_cmp": 63.4748, "new_create": null, "new_create_cmp": 46.1538, "exposure": 67.8133, "exposure_cmp": 64.8289}, {"date": "12/09", "link": "直播", "cost": 104360.8879, "cost_cmp": 61090.3392, "online4m": -2.5974, "online4m_cmp": 0.0, "has_cost": 76.603, "has_cost_cmp": 74.9566, "new_create": 80.246, "new_create_cmp": 81.6708, "exposure": 78.2039, "exposure_cmp": 76.2903}, {"date": "12/09", "link": "小店", "cost": 40203.0355, "cost_cmp": 32398.1402, "online4m": 2.7778, "online4m_cmp": 6.0606, "has_cost": 65.8764, "has_cost_cmp": 64.1104, "new_create": 86.5471, "new_create_cmp": 43.4211, "exposure": 67.0597, "exposure_cmp": 66.0482}, {"date": "12/10", "link": "直播", "cost": 86514.3485, "cost_cmp": 74020.1871, "online4m": -1.2195, "online4m_cmp": 0.0, "has_cost": 79.2531, "has_cost_cmp": 73.5645, "new_create": 82.2314, "new_create_cmp": 63.3987, "exposure": 79.9946, "exposure_cmp": 74.3442}, {"date": "12/10", "link": "小店", "cost": 28252.2126, "cost_cmp": 30828.3148, "online4m": -2.8571, "online4m_cmp": 6.0606, "has_cost": 67.7419, "has_cost_cmp": 63.0482, "new_create": 78.6145, "new_create_cmp": null, "exposure": 68.559, "exposure_cmp": 65.3846}], "video": [{"level": 0, "dim": null, "cost": 714288.1127, "cost_cmp": 546349.0462, "cost_chg": 167939.0665, "cost_rate": 30.7384, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 76.9898, "has_cost_cmp": 74.0065, "has_cost_chg": 2.9832, "has_cost_rate": 4.0311, "new_create": null, "new_create_cmp": 78.4029, "new_create_chg": null, "new_create_rate": null, "exposure": 86.6595, "exposure_cmp": 83.3506, "exposure_chg": 3.3089, "exposure_rate": 3.9699}, {"level": 1, "dim": "亚朵星球深睡枕官方店", "cost": 445606.8125, "cost_cmp": 290497.5873, "cost_chg": 155109.2252, "cost_rate": 53.3943, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 77.3133, "has_cost_cmp": 77.0171, "has_cost_chg": 0.2962, "has_cost_rate": 0.3846, "new_create": null, "new_create_cmp": 78.5614, "new_create_chg": null, "new_create_rate": null, "exposure": 85.2505, "exposure_cmp": 86.4561, "exposure_chg": -1.2056, "exposure_rate": -1.3944}, {"level": 1, "dim": "亚朵星球官方店", "cost": 268681.3002, "cost_cmp": 255851.4589, "cost_chg": 12829.8414, "cost_rate": 5.0146, "online4m": null, "online4m_cmp": null, "online4m_chg": null, "online4m_rate": null, "has_cost": 76.7176, "has_cost_cmp": 69.7996, "has_cost_chg": 6.918, "has_cost_rate": 9.9113, "new_create": null, "new_create_cmp": 78.3125, "new_create_chg": null, "new_create_rate": null, "exposure": 87.4189, "exposure_cmp": 78.7011, "exposure_chg": 8.7179, "exposure_rate": 11.0772}], "video_daily": [{"date": "12/04", "name": "亚朵星球官方店", "cost": 20206.4086, "cost_cmp": 36686.3932, "online4m": null, "online4m_cmp": null, "has_cost": 73.9741, "has_cost_cmp": 71.2204, "new_create": null, "new_create_cmp": 46.3415, "exposure": 76.3944, "exposure_cmp": 72.0969}, {"date": "12/05", "name": "亚朵星球官方店", "cost": 19285.7514, "cost_cmp": 62959.599, "online4m": null, "online4m_cmp": null, "has_cost": 73.8589, "has_cost_cmp": 74.8242, "new_create": null, "new_create_cmp": 86.8678, "exposure": 75.8126, "exposure_cmp": 75.9294}, {"date": "12/06", "name": "亚朵星球官方店", "cost": 29526.9591, "cost_cmp": 61124.5407, "online4m": null, "online4m_cmp": null, "has_cost": 75.0, "has_cost_cmp": 63.981, "new_create": null, "new_create_cmp": null, "exposure": 76.2512, "exposure_cmp": 65.7475}, {"date": "12/07", "name": "亚朵星球官方店", "cost": 55956.16, "cost_cmp": 35778.236, "online4m": null, "online4m_cmp": null, "has_cost": 78.7844, "has_cost_cmp": 68.6551, "new_create": null, "new_create_cmp": 65.4135, "exposure": 79.7024, "exposure_cmp": 70.385}, {"date": "12/08", "name": "亚朵星球官方店", "cost": 48492.5165, "cost_cmp": 17807.37, "online4m": null, "online4m_cmp": null, "has_cost": 77.2727, "has_cost_cmp": 67.0058, "new_create": null, "new_create_cmp": 42.1053, "exposure": 77.5936, "exposure_cmp": 68.8011}, {"date": "12/09", "name": "亚朵星球官方店", "cost": 51005.4544, "cost_cmp": 17321.07, "online4m": null, "online4m_cmp": null, "has_cost": 77.4804, "has_cost_cmp": 68.1239, "new_create": null, "new_create_cmp": 56.25, "exposure": 78.3147, "exposure_cmp": 68.8442}, {"date": "12/10", "name": "亚朵星球官方店", "cost": 44208.0502, "cost_cmp": 24174.25, "online4m": null, "online4m_cmp": null, "has_cost": 79.9464, "has_cost_cmp": 68.8088, "new_create": null, "new_create_cmp": 50.2674, "exposure": 80.6654, "exposure_cmp": 69.4323}, {"date": "12/04", "name": "亚朵星球深睡枕官方店", "cost": 46050.2226, "cost_cmp": 19313.9701, "online4m": null, "online4m_cmp": null, "has_cost": 76.7684, "has_cost_cmp": 75.0, "new_create": null, "new_create_cmp": 75.5725, "exposure": 77.3491, "exposure_cmp": 76.0303}, {"date": "12/05", "name": "亚朵星球深睡枕官方店", "cost": 38349.8298, "cost_cmp": 43029.3299, "online4m": null, "online4m_cmp": null, "has_cost": 78.1337, "has_cost_cmp": 76.0417, "new_create": null, "new_create_cmp": 90.7692, "exposure": 78.5804, "exposure_cmp": 76.8223}, {"date": "12/06", "name": "亚朵星球深睡枕官方店", "cost": 64704.4637, "cost_cmp": 56721.2024, "online4m": null, "online4m_cmp": null, "has_cost": 76.7229, "has_cost_cmp": 79.6742, "new_create": null, "new_create_cmp": 79.8507, "exposure": 77.1975, "exposure_cmp": 80.5402}, {"date": "12/07", "name": "亚朵星球深睡枕官方店", "cost": 130669.679, "cost_cmp": 46411.8466, "online4m": null, "online4m_cmp": null, "has_cost": 77.3801, "has_cost_cmp": 76.3109, "new_create": null, "new_create_cmp": null, "exposure": 78.4709, "exposure_cmp": 78.0309}, {"date": "12/08", "name": "亚朵星球深睡枕官方店", "cost": 70170.8855, "cost_cmp": 31406.0321, "online4m": null, "online4m_cmp": null, "has_cost": 77.6454, "has_cost_cmp": 76.9014, "new_create": null, "new_create_cmp": 72.6531, "exposure": 78.558, "exposure_cmp": 77.6327}, {"date": "12/09", "name": "亚朵星球深睡枕官方店", "cost": 53355.4335, "cost_cmp": 43769.2692, "online4m": null, "online4m_cmp": null, "has_cost": 76.1771, "has_cost_cmp": 78.088, "new_create": null, "new_create_cmp": 78.1491, "exposure": 77.7411, "exposure_cmp": 79.183}, {"date": "12/10", "name": "亚朵星球深睡枕官方店", "cost": 42306.2984, "cost_cmp": 49845.9371, "online4m": null, "online4m_cmp": null, "has_cost": 78.1022, "has_cost_cmp": 75.8123, "new_create": null, "new_create_cmp": 66.5428, "exposure": 79.5107, "exposure_cmp": 76.8412}]};
+const DECOMP = {"series": {"waterfall": {"base": 546349.0, "imp": 178440.0, "cpm": -10501.0, "now": 714288.0}, "acq": {"整体": [17695.0, 140688.0], "直播": [17695.0, 123209.0], "小店": [0.0, 17478.0]}, "infra": [{"name": "新建创意数", "cur": 6701.0, "prev": 3675.0, "idx": 182.3, "rate": 82.3}, {"name": "有消耗创意数", "cur": 19592.0, "prev": 11986.0, "idx": 163.5, "rate": 63.5}, {"name": "在线广告数", "cur": 1241.0, "prev": 988.0, "idx": 125.6, "rate": 25.6}, {"name": "在线展开创意数", "cur": 43629.0, "prev": 34036.0, "idx": 128.2, "rate": 28.2}], "effect": [{"name": "CTR", "cur": 1.2, "prev": 1.13, "rate": 6.6, "dg": 1}, {"name": "CPC", "cur": 8.63, "prev": 9.34, "rate": -7.6, "dg": 0}, {"name": "CPM", "cur": 104.01, "prev": 105.54, "rate": -1.4, "dg": 0}, {"name": "目标出价", "cur": 228.43, "prev": 254.23, "rate": -10.1, "dg": 0}, {"name": "下单率", "cur": 2.9, "prev": 3.18, "rate": -8.8, "dg": 2}, {"name": "下单ROI", "cur": 2.33, "prev": 2.53, "rate": -8.1, "dg": 2}]}, "rows": {}, "insights_html": "<li><b>不是出价驱动</b>：直播目标出价 228.4 元（上期 254.2 元，-10.1%），成交 CPM 104.0（-1.4%）、CPC 8.63 元（-7.6%）同步下行；整体 CPM 100.6（+13.7%）的上行由小店「量缩价升」结构性拉高，并非涨价抢量。</li>\n<li><b>不是转化率驱动</b>：直播下单率 2.90%（上期 3.18%，-8.8%），下单 ROI 2.33（上期 2.53，-8.1%），转化端是拖累项而非增长来源。</li>\n<li><b>是「基建铺量 + 一键起量」</b>：直播新建展开创意 6,701 个（+82.3%）、有消耗创意 19,592 个（+63.5%）；一键起量消耗 123,209 元 vs 上期 17,695 元，增量 105,515 元，相当于直播消耗增量的 63%。</li>\n<li><b>量涨价跌、效率小幅改善</b>：直播曝光 +32.7% 贡献消耗增量 178,440 元（约 106%），CPM 贡献 -10,501 元（-6%）；CTR 1.205%（+6.6%）小幅提升，单创意消耗 36.5 元 vs 41.5 元（-12.1%），典型「铺创意摊薄单价」。</li>", "rows_html": "        <tr>\n          <td><span class=\"cat\">量</span></td>\n          <td class=\"lbl\">曝光次数</td>\n          <td>5,176,851</td>\n          <td><b>6,867,634</b></td>\n          <td><span class=\"pos\">▲ 32.7%</span></td>\n          <td class=\"verdict pos\">正向 · 核心</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">量</span></td>\n          <td class=\"lbl\">点击次数</td>\n          <td>58,481</td>\n          <td><b>82,730</b></td>\n          <td><span class=\"pos\">▲ 41.5%</span></td>\n          <td class=\"verdict pos\">正向 · 核心</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">基建</span></td>\n          <td class=\"lbl\">新建展开创意数</td>\n          <td>3,675</td>\n          <td><b>6,701</b></td>\n          <td><span class=\"pos\">▲ 82.3%</span></td>\n          <td class=\"verdict pos\">正向 · 核心</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">基建</span></td>\n          <td class=\"lbl\">有消耗展开创意数</td>\n          <td>11,986</td>\n          <td><b>19,592</b></td>\n          <td><span class=\"pos\">▲ 63.5%</span></td>\n          <td class=\"verdict pos\">正向 · 核心</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">基建</span></td>\n          <td class=\"lbl\">在线广告数</td>\n          <td>988</td>\n          <td><b>1,241</b></td>\n          <td><span class=\"pos\">▲ 25.6%</span></td>\n          <td class=\"verdict pos\">正向 · 辅助</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">工具</span></td>\n          <td class=\"lbl\">一键起量消耗(元)</td>\n          <td>17,695</td>\n          <td><b>123,209</b></td>\n          <td><span class=\"pos\">▲ 596.3%</span></td>\n          <td class=\"verdict pos\">正向 · 核心</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">效率</span></td>\n          <td class=\"lbl\">CTR</td>\n          <td>1.13%</td>\n          <td><b>1.20%</b></td>\n          <td><span class=\"pos\">▲ 6.6%</span></td>\n          <td class=\"verdict pos\">正向 · 辅助</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">价格</span></td>\n          <td class=\"lbl\">目标出价(元)</td>\n          <td>254.23</td>\n          <td><b>228.43</b></td>\n          <td><span class=\"neg\">▼ 10.1%</span></td>\n          <td class=\"verdict neg\">负向 · 非驱动</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">价格</span></td>\n          <td class=\"lbl\">成交CPM(元)</td>\n          <td>105.54</td>\n          <td><b>104.01</b></td>\n          <td><span class=\"neg\">▼ 1.4%</span></td>\n          <td class=\"verdict neg\">负向 · 非驱动</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">价格</span></td>\n          <td class=\"lbl\">CPC(元)</td>\n          <td>9.34</td>\n          <td><b>8.63</b></td>\n          <td><span class=\"neg\">▼ 7.6%</span></td>\n          <td class=\"verdict neg\">负向 · 非驱动</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">转化</span></td>\n          <td class=\"lbl\">下单率</td>\n          <td>3.18%</td>\n          <td><b>2.90%</b></td>\n          <td><span class=\"neg\">▼ 8.8%</span></td>\n          <td class=\"verdict neg\">负向 · 拖累</td>\n        </tr>\n        <tr>\n          <td><span class=\"cat\">转化</span></td>\n          <td class=\"lbl\">下单ROI</td>\n          <td>2.53</td>\n          <td><b>2.33</b></td>\n          <td><span class=\"neg\">▼ 8.1%</span></td>\n          <td class=\"verdict neg\">负向 · 拖累</td>\n        </tr>\n", "mini_html": "        <tr><td><b>整体</b></td><td><b>959,387</b><span class='cell-sub'> ｜ 793,681 ｜ <span class='pos'>▲20.9%</span></span></td><td><b>9,540,203</b><span class='cell-sub'> ｜ 8,970,041 ｜ <span class='pos'>▲6.4%</span></span></td><td><b>100.56</b><span class='cell-sub'> ｜ 88.48 ｜ <span class='pos'>▲13.7%</span></span></td><td><b>7.82</b><span class='cell-sub'> ｜ 7.04 ｜ <span class='pos'>▲11.1%</span></span></td><td><b>140,688</b><span class='cell-sub'> ｜ 17,695 ｜ <span class='pos'>▲695.1%</span></span></td><td><b>2.81%</b><span class='cell-sub'> ｜ 2.49% ｜ <span class='pos'>▲12.7%</span></span></td></tr>\n        <tr><td><b>小店</b></td><td><b>245,099</b><span class='cell-sub'> ｜ 247,332 ｜ <span class='neg'>▼0.9%</span></span></td><td><b>2,672,569</b><span class='cell-sub'> ｜ 3,793,190 ｜ <span class='neg'>▼29.5%</span></span></td><td><b>91.71</b><span class='cell-sub'> ｜ 65.20 ｜ <span class='pos'>▲40.6%</span></span></td><td><b>6.14</b><span class='cell-sub'> ｜ 4.55 ｜ <span class='pos'>▲34.8%</span></span></td><td><b>17,478</b><span class='cell-sub'> ｜ 0 ｜ <span class='neu'>新增</span></span></td><td><b>2.62%</b><span class='cell-sub'> ｜ 1.75% ｜ <span class='pos'>▲49.4%</span></span></td></tr>\n"};
 const LINKS = ['直播', '小店'];
 const COLOR = { '直播': ['#296BEF', '#9DBDFF'], '小店': ['#FFAE19', '#FFD98F'] };
 const VCOLOR = { '亚朵星球深睡枕官方店': ['#296BEF', '#9DBDFF'], '亚朵星球官方店': ['#76C84D', '#B9E2A5'] };
@@ -415,6 +586,108 @@ if (tblDaily) {
 }
 
 window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+
+/* ================= 增长因子拆解 ================= */
+if (typeof DECOMP !== 'undefined' && document.getElementById('chartWaterfall')) {
+  /* 1. 瀑布：上期 → 曝光贡献 → CPM贡献 → 本期 */
+  const wf = DECOMP.series.waterfall;
+  const wfBase = [0, wf.base, wf.base + wf.imp, 0];
+  const wfVal = [wf.base, wf.imp, wf.cpm, wf.now];
+  const wfChart = echarts.init(document.getElementById('chartWaterfall'));
+  wfChart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmt(v, 0) + ' 元' },
+    grid: Object.assign(baseGrid(), { top: 40, bottom: 30 }),
+    xAxis: { type: 'category', data: ['上期', '曝光量\n贡献', 'CPM\n贡献', '本期'],
+             axisLabel: { color: '#7b8598', fontSize: 11, interval: 0, lineHeight: 14 }, axisLine: { lineStyle: { color: '#dfe4ed' } } },
+    yAxis: { type: 'value', name: '元', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+             axisLabel: { color: '#7b8598', fontSize: 11, formatter: v => Math.abs(v) >= 10000 ? (v / 10000).toFixed(0) + '万' : v },
+             splitLine: { lineStyle: { color: '#f0f3f8' } } },
+    series: [
+      { type: 'bar', stack: 'w', data: wfBase, itemStyle: { color: 'transparent' }, silent: true, emphasis: { itemStyle: { color: 'transparent' } } },
+      {
+        type: 'bar', stack: 'w', data: [
+          { value: wfVal[0], itemStyle: { color: '#8E84FD' } },
+          { value: wfVal[1], itemStyle: { color: '#76C84D' } },
+          { value: wfVal[2], itemStyle: { color: '#F76852' } },
+          { value: wfVal[3], itemStyle: { color: '#296BEF' } }
+        ],
+        barWidth: '46%',
+        label: {
+          show: true, position: 'top', fontSize: 11, fontWeight: 'bold',
+          formatter: p => (p.dataIndex === 1 || p.dataIndex === 2 ? (p.value > 0 ? '+' : '') : '') + fmt(p.value, 0)
+        }
+      }
+    ]
+  });
+  charts.push(wfChart);
+
+  /* 2. 基建指数 */
+  const infra = DECOMP.series.infra;
+  const infChart = echarts.init(document.getElementById('chartInfra'));
+  infChart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: p => { const d = infra[p[0].dataIndex]; return `${d.name}<br/>本期 ${fmt(d.cur, 0)} ｜ 上期 ${fmt(d.prev, 0)}<br/>指数 ${d.idx}（${d.rate > 0 ? '+' : ''}${d.rate}%）`; } },
+    grid: { left: 100, right: 70, top: 20, bottom: 30 },
+    xAxis: { type: 'value', name: '指数', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+             axisLabel: { color: '#7b8598', fontSize: 11 }, splitLine: { lineStyle: { color: '#f0f3f8' } } },
+    yAxis: { type: 'category', data: infra.map(d => d.name).reverse(),
+             axisLabel: { color: '#5b6478', fontSize: 11 }, axisLine: { lineStyle: { color: '#dfe4ed' } } },
+    series: [{
+      type: 'bar', data: infra.map(d => d.idx).reverse(), barWidth: '50%',
+      itemStyle: { color: '#3E79F0', borderRadius: [0, 4, 4, 0] },
+      label: { show: true, position: 'right', fontSize: 11, color: '#296BEF', fontWeight: 'bold',
+               formatter: p => p.value + '' },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: '#9aa4b5', type: 'dashed' },
+                  data: [{ xAxis: 100 }], label: { formatter: '上期=100', fontSize: 10, color: '#9aa4b5' } }
+    }]
+  });
+  charts.push(infChart);
+
+  /* 3. 一键起量 */
+  const acq = DECOMP.series.acq;
+  const acqKeys = ['整体', '直播', '小店'];
+  const acqChart = echarts.init(document.getElementById('chartAcq'));
+  acqChart.setOption({
+    color: ['#9DBDFF', '#296BEF'],
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => fmt(v, 0) + ' 元' },
+    legend: { top: 4, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#5b6478' } },
+    grid: Object.assign(baseGrid(), { top: 44 }),
+    xAxis: { type: 'category', data: acqKeys, axisLabel: { color: '#7b8598', fontSize: 11 },
+             axisLine: { lineStyle: { color: '#dfe4ed' } } },
+    yAxis: { type: 'value', name: '元', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+             axisLabel: { color: '#7b8598', fontSize: 11, formatter: v => v >= 10000 ? (v / 10000).toFixed(0) + '万' : v },
+             splitLine: { lineStyle: { color: '#f0f3f8' } } },
+    series: [
+      { name: '上期', type: 'bar', data: acqKeys.map(k => acq[k][0]), barWidth: '30%',
+        label: { show: true, position: 'top', fontSize: 10, color: '#7b8598', formatter: p => p.value >= 10000 ? (p.value / 10000).toFixed(1) + '万' : fmt(p.value, 0) } },
+      { name: '本期', type: 'bar', data: acqKeys.map(k => acq[k][1]), barWidth: '30%',
+        label: { show: true, position: 'top', fontSize: 10, color: '#296BEF', fontWeight: 'bold', formatter: p => p.value >= 10000 ? (p.value / 10000).toFixed(1) + '万' : fmt(p.value, 0) } }
+    ]
+  });
+  charts.push(acqChart);
+
+  /* 4. 效果与价格因子环比 */
+  const eff = DECOMP.series.effect;
+  const effChart = echarts.init(document.getElementById('chartEffect'));
+  effChart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: p => { const d = eff[p[0].dataIndex]; return `${d.name}<br/>本期 ${fmt(d.cur, d.dg)} ｜ 上期 ${fmt(d.prev, d.dg)}<br/>变化 ${d.rate > 0 ? '+' : ''}${d.rate}%`; } },
+    grid: { left: 80, right: 60, top: 20, bottom: 30 },
+    xAxis: { type: 'value', name: '环比 %', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+             axisLabel: { color: '#7b8598', fontSize: 11 }, splitLine: { lineStyle: { color: '#f0f3f8' } } },
+    yAxis: { type: 'category', data: eff.map(d => d.name).reverse(),
+             axisLabel: { color: '#5b6478', fontSize: 11 }, axisLine: { lineStyle: { color: '#dfe4ed' } } },
+    series: [{
+      type: 'bar', barWidth: '50%',
+      data: eff.map(d => ({ value: d.rate, itemStyle: { color: d.rate > 0 ? '#76C84D' : '#F76852' } })).reverse(),
+      label: { show: true, position: 'right', fontSize: 11, fontWeight: 'bold',
+               formatter: p => (p.value > 0 ? '+' : '') + p.value + '%',
+               color: function (p) { return p.value > 0 ? '#0e9f6e' : '#e0483c'; } },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: '#c9d0dd' }, data: [{ xAxis: 0 }] }
+    }]
+  });
+  charts.push(effChart);
+}
 
 </script>
 <script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>miapei</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body>
